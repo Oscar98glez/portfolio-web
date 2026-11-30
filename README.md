@@ -16,7 +16,7 @@ Las tarjetas de la sección **Proyectos** se generan desde la lista `PROYECTOS`,
 | `nombre`, `tipo`, `estado`, `descripcion` | Textos de la tarjeta (`estado` es opcional, p. ej. «En desarrollo») |
 | `funciones` | Opcional: lista de `['Módulo', 'qué hace']` que sale como viñetas |
 | `etiquetas` | Lista de chips: tecnologías |
-| `demo` | URL pública de la demo. Vacío = «Demo próximamente» |
+| `demo` | URL pública de la demo. Vacío = «Demo próximamente»; `false` = sin botón de demo |
 | `acceso` | Opcional: texto bajo los botones, p. ej. usuario y contraseña de la demo |
 | `codigo` | URL del repositorio. Vacío = no aparece el botón |
 | `imagen` | Captura, p. ej. `proyectos/mi-app.jpg`. Vacío = vista de ejemplo |
