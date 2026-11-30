@@ -306,6 +306,7 @@
     .btn-light { color: var(--dark-ink); box-shadow: inset 0 0 0 1.5px #48484a; }
     .btn-light:hover { box-shadow: inset 0 0 0 1.5px var(--dark-ink); }
     .btn-light:active { transform: scale(.97); }
+    .project-access { margin-top: 14px; font: 400 13px/1.5 var(--mono); letter-spacing: 0; color: var(--dark-ink-2); }
     .btn-soon { color: var(--dark-ink-2); background: #2c2c2e; cursor: default; }
 
     .browser {
@@ -730,6 +731,7 @@
        Para añadir una app, copia un bloque { ... } y rellena sus campos.
        - demo:   URL pública de la demo (vacío = muestra "Demo próximamente")
        - codigo: URL del repositorio (vacío = no se muestra el botón)
+       - acceso: texto opcional bajo los botones, p. ej. usuario y contraseña de la demo
        - funciones: lista opcional de ['Módulo', 'qué hace']
        - imagen: captura de pantalla, p. ej. 'proyectos/mi-app.jpg' (16:10)
        - video:  grabación corta en .mp4, p. ej. 'proyectos/mi-app.mp4'
@@ -749,7 +751,8 @@
           ['Conector con Claude', 'registra fichajes, facturas y movimientos a partir de fotos y documentos.']
         ],
         etiquetas: ['React 18', 'TypeScript', 'Vite', 'Tailwind CSS', 'Supabase', 'PostgreSQL', 'Edge Functions · Deno', 'Web Push · PWA', 'MCP', 'Vercel', 'GitHub Actions'],
-        demo: '',
+        demo: 'https://portfolio-web-715a.vercel.app/login',
+        acceso: '',
         codigo: 'https://github.com/Oscar98glez/ficherovizzio',
         imagen: '',
         video: '',
@@ -789,6 +792,7 @@
             (p.funciones && p.funciones.length ? '<ul class="project-features">' + p.funciones.map(f => '<li><strong>' + esc(f[0]) + ':</strong> ' + esc(f[1]) + '</li>').join('') + '</ul>' : '') +
             (p.etiquetas && p.etiquetas.length ? '<div class="chips">' + p.etiquetas.map(t => '<span class="chip">' + esc(t) + '</span>').join('') + '</div>' : '') +
             '<div class="project-actions">' + demoBtn + codeBtn + '</div>' +
+            (p.acceso ? '<p class="project-access">' + esc(p.acceso) + '</p>' : '') +
           '</div>' +
           '<div class="project-media">' +
             (p.demo ? '<a href="' + esc(p.demo) + '" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">' : '') +
