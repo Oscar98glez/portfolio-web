@@ -294,6 +294,11 @@
     .project h3 { font-size: clamp(30px, 3.6vw, 40px); font-weight: 700; line-height: 1.08; letter-spacing: -0.035em; margin-bottom: 14px; }
     .project-desc { color: var(--dark-ink-2); font-size: 17px; line-height: 1.5; }
     .project .chips { margin-top: 24px; }
+    .project .chip { font-size: 12px; padding: 7px 10px; }
+    .project-features { list-style: none; margin-top: 20px; display: grid; gap: 10px; }
+    .project-features li { position: relative; padding-left: 18px; font-size: 15px; line-height: 1.45; color: var(--dark-ink-2); }
+    .project-features li::before { content: ""; position: absolute; left: 0; top: 8px; width: 6px; height: 6px; border-radius: 50%; background: var(--accent, var(--teal)); }
+    .project-features strong { color: var(--dark-ink); font-weight: 600; }
     .project .chip { background: #2c2c2e; color: var(--dark-ink); }
     .project-actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-top: 32px; }
     .project-actions .btn { font-size: 15px; padding: 10px 18px; }
@@ -725,6 +730,7 @@
        Para añadir una app, copia un bloque { ... } y rellena sus campos.
        - demo:   URL pública de la demo (vacío = muestra "Demo próximamente")
        - codigo: URL del repositorio (vacío = no se muestra el botón)
+       - funciones: lista opcional de ['Módulo', 'qué hace']
        - imagen: captura de pantalla, p. ej. 'proyectos/mi-app.jpg' (16:10)
        - video:  grabación corta en .mp4, p. ej. 'proyectos/mi-app.mp4'
                  (si hay vídeo se usa en lugar de la imagen)
@@ -732,13 +738,19 @@
        ===================================================================== */
     const PROYECTOS = [
       {
-        nombre: 'Vizzio App',
-        tipo: 'App web de gestión',
+        nombre: 'Vizzio · Staff & Finance',
+        tipo: 'App web · escritorio y móvil',
         estado: 'En uso real',
-        descripcion: 'Aplicación para gestionar el día a día de una discoteca: finanzas, facturas y proveedores, fichajes del personal, turnos y disponibilidad del equipo. Nace de mi experiencia como encargado para resolver problemas reales del local.',
-        etiquetas: ['Finanzas', 'Facturas', 'Fichajes', 'Turnos'],
+        descripcion: 'Aplicación para gestionar una discoteca, desde el personal y los reservados hasta las cuentas del local. Se instala en el móvil como PWA.',
+        funciones: [
+          ['Personal', 'fichajes con ubicación, disponibilidad, turnos y sueldos semanales exportables a Excel y PDF.'],
+          ['Reservados', 'plano del local, pedidos y avisos al móvil para los camareros de bandeja, que aceptan y marcan cada pedido.'],
+          ['Finanzas', 'cierre de caja, facturas y proveedores.'],
+          ['Conector con Claude', 'registra fichajes, facturas y movimientos a partir de fotos y documentos.']
+        ],
+        etiquetas: ['React 18', 'TypeScript', 'Vite', 'Tailwind CSS', 'Supabase', 'PostgreSQL', 'Edge Functions · Deno', 'Web Push · PWA', 'MCP', 'Vercel', 'GitHub Actions'],
         demo: '',
-        codigo: '',
+        codigo: 'https://github.com/Oscar98glez/ficherovizzio',
         imagen: '',
         video: '',
         color: '#2ee6b6'
@@ -774,6 +786,7 @@
             '<div class="project-meta"><span class="project-type">' + esc(p.tipo) + '</span>' + (p.estado ? '<span class="project-status">' + esc(p.estado) + '</span>' : '') + '</div>' +
             '<h3>' + esc(p.nombre) + '</h3>' +
             '<p class="project-desc">' + esc(p.descripcion) + '</p>' +
+            (p.funciones && p.funciones.length ? '<ul class="project-features">' + p.funciones.map(f => '<li><strong>' + esc(f[0]) + ':</strong> ' + esc(f[1]) + '</li>').join('') + '</ul>' : '') +
             (p.etiquetas && p.etiquetas.length ? '<div class="chips">' + p.etiquetas.map(t => '<span class="chip">' + esc(t) + '</span>').join('') + '</div>' : '') +
             '<div class="project-actions">' + demoBtn + codeBtn + '</div>' +
           '</div>' +
